@@ -15,13 +15,15 @@ export function onRequestGet(context) {
   if (!matCode || !MATRICE_INS.has(matCode)) return cerereGresita('matCode lipsă sau nepermis');
 
   const INS_URL = `http://statistici.insse.ro:8077/tempo-ins/matrix/${matCode}`;
-  return cuCache(context, 21600, 'application/json; charset=utf-8', () =>
+  return cuCache(context, 21600, 'application/json; charset=utf-8', (signal) =>
     fetch(INS_URL, {
+      signal,
       headers: {
         'User-Agent': 'indicatori-economici/1.0 (Cloudflare Pages Function)',
         Accept: 'application/json',
       },
-    })
+    }),
+    (text) => text.includes('"dimensionsMap"')
   );
 }
 

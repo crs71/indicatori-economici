@@ -24,15 +24,17 @@ export function onRequestGet(context) {
   if (!encQuery || encQuery.length > 4000) return cerereGresita('encQuery lipsă sau prea lung');
   if (![matMaxDim, matRegJ, matUMSpec].every(Number.isFinite)) return cerereGresita('parametri numerici invalizi');
 
-  return cuCache(context, 21600, 'text/plain; charset=utf-8', () =>
+  return cuCache(context, 21600, 'text/plain; charset=utf-8', (signal) =>
     fetch('http://statistici.insse.ro:8077/tempo-ins/pivot', {
+      signal,
       method: 'POST',
       headers: {
         'User-Agent': 'indicatori-economici/1.0 (Cloudflare Pages Function)',
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ encQuery, language: 'ro', matCode, matMaxDim, matRegJ, matUMSpec }),
-    })
+    }),
+    (text) => /Luna\s/i.test(text)
   );
 }
 
