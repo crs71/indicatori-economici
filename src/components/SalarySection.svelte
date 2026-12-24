@@ -105,7 +105,7 @@
           <span>Salariul mediu net, ultimele 13 luni</span>
           <span class="tabular">{rangeText}</span>
         </div>
-        <Sparkline history={chartHistory} redrawKey={data.current.yearMonth} />
+        <Sparkline history={chartHistory} redrawKey={data.current.yearMonth} format={(v) => formatRon(v, false, 0)} />
         <div class="chart-dates-footer">
           <span>{data.history[0]?.monthLabel}</span>
           <span>{data.current.monthLabel}</span>

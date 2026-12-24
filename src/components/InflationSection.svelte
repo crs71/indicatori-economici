@@ -101,7 +101,7 @@
           <span>Inflație anuală, ultimele 12 luni (%)</span>
           <span class="tabular">{rangeText}</span>
         </div>
-        <Sparkline history={chartHistory} redrawKey={data.current.yearMonth} />
+        <Sparkline history={chartHistory} redrawKey={data.current.yearMonth} format={(v) => `${v.toFixed(2)}%`} />
         <div class="chart-dates-footer">
           <span>{data.history[0]?.monthLabel}</span>
           <span>{data.current.monthLabel}</span>
