@@ -4,7 +4,7 @@
  * naționale (FOM106G — CAEN Rev.3, categoria "TOTAL ECONOMIE"), publicat lunar
  * de INS prin baza de date TEMPO Online (vezi ins-tempo-client.js).
  */
-import { fetchInsMonthlySeries } from './ins-tempo-client.js';
+import { fetchInsMonthlySeries, findYearAgo } from './ins-tempo-client.js';
 
 // Date oficiale de rezervă (preluate manual din TEMPO Online) pentru cazul în
 // care conexiunea e offline. Valorile sunt salariul mediu net lunar, în lei.
@@ -42,8 +42,7 @@ export async function getSalaryData() {
 
   const n = history.length;
   const current = history[n - 1];
-  const yearAgoIndex = n - 13;
-  const yearAgo = yearAgoIndex >= 0 ? history[yearAgoIndex] : null;
+  const yearAgo = findYearAgo(history, current.yearMonth);
 
   const growthPct = yearAgo ? ((current.value - yearAgo.value) / yearAgo.value) * 100 : null;
   const hourlyRate = current.value / STANDARD_HOURS_PER_MONTH;

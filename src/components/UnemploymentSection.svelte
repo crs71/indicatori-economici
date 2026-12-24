@@ -100,7 +100,7 @@
           <div class="calc-results-grid" aria-live="polite" style="grid-template-columns: repeat(2, 1fr);">
             <div class="result-item">
               <span class="result-label">Rata generală (15-74 ani)</span>
-              <span class="result-val tabular">{data.current.value.toFixed(1)}%</span>
+              <span class="result-val tabular">{data.generalForYouth.value.toFixed(1)}%</span>
             </div>
             <div class="result-item">
               <span class="result-label">Rata tinerilor (15-24 ani)</span>

@@ -17,6 +17,12 @@ export function formatMonthYearRo(yearMonth) {
   return `${MONTHS_RO[parseInt(month, 10) - 1]} ${year}`;
 }
 
+/** Valoarea din aceeași lună a anului precedent, căutată după dată: o lună lipsă din serie nu o decalează. */
+export function findYearAgo(history, yearMonth) {
+  const [year, month] = yearMonth.split('-');
+  return history.find((h) => h.yearMonth === `${Number(year) - 1}-${month}`) ?? null;
+}
+
 /**
  * Parsează CSV-ul simplu întors de INS: "TOTAL, Luna iulie 2026, Procente, 108.16"
  * (a doua coloană e mereu numele categoriei selectate, generic, nu doar "TOTAL")
