@@ -129,6 +129,7 @@
                 <input
                   type="number"
                   class="calc-input tabular"
+                  aria-label="{scen.title}: suma în lei"
                   style="width: 140px; font-size: 1rem;"
                   min="0"
                   max="1000000"

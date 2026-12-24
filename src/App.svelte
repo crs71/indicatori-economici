@@ -149,7 +149,7 @@
               ({translationsData.meta.deltaFormatted}).
             </p>
           {:else}
-            <h2 class="step-title">O creștere de +0,26% în 10 zile</h2>
+            <h2 class="step-title">Cât s-a mișcat cursul în 10 zile?</h2>
             <p class="step-body">La începutul intervalului, un euro era cotat diferit față de azi.</p>
           {/if}
           <div class="step-insight">
@@ -241,7 +241,7 @@
     <div class="context-box">
       <h3 class="context-title">De ce am creat acest instrument?</h3>
       <p class="context-text">
-        Urmează să încep anul 1 la ASE (Cibernetică Economică). Acest instrument traduce indicatorii din buletine în
+        Sunt student în anul 1 la ASE (Cibernetică Economică). Acest instrument traduce indicatorii din buletine în
         impact pe bugetul de student.
       </p>
       <p class="context-text">
@@ -255,7 +255,7 @@
   <p>Traducător de Indicatori Economici • Proiect de portofoliu</p>
   <p class="footer-credits">
     Student CSIE – Cibernetică Economică • ASE București<br />
-    Date: flux public BNR (curs.bnr.ro).
+    Date: fluxuri publice BNR și INS (TEMPO Online).
   </p>
   <p class="footer-copyright">© 2026 Cristian Costea. Toate drepturile rezervate.</p>
 </footer>

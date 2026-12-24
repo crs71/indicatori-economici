@@ -102,7 +102,7 @@
           {/if}
         </p>
         <div class="chart-header">
-          <span>Salariul mediu net, ultimele 13 luni</span>
+          <span>Salariul mediu net, ultimele {data.history.length} luni</span>
           <span class="tabular">{rangeText}</span>
         </div>
         <Sparkline history={chartHistory} redrawKey={data.current.yearMonth} format={(v) => formatRon(v, false, 0)} />
@@ -111,8 +111,8 @@
           <span>{data.current.monthLabel}</span>
         </div>
         <p class="calc-subtitle" style="margin-top: 0.75rem;">
-          Serie disponibilă doar din 2025 (clasificare CAEN Rev.3, introdusă atunci) — de-asta graficul e mai
-          scurt decât la ceilalți doi indicatori.
+          Serie disponibilă doar din 2025 (clasificare CAEN Rev.3, introdusă atunci), deci graficul nu poate
+          merge mai departe în trecut.
         </p>
       </div>
 
@@ -125,6 +125,7 @@
                 <input
                   type="number"
                   class="calc-input tabular"
+                  aria-label="{scen.title}: suma în lei"
                   style="width: 140px; font-size: 1rem;"
                   min="0"
                   max="1000000"

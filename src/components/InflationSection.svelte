@@ -85,7 +85,7 @@
             <span class="rate-unit">% față de acum un an</span>
           </div>
           <div class="rate-delta-badge {translations.meta.isAccelerating ? 'up' : translations.meta.isDecelerating ? 'down' : 'neutral'}">
-            <span>Inflația {translations.meta.trendText} — luna trecută era {translations.meta.previousRate > 0 ? '+' : ''}{translations.meta.previousRate.toFixed(2)}%</span>
+            <span>Inflația {translations.meta.trendText} — în {translations.meta.previousLabel} era {translations.meta.previousRate > 0 ? '+' : ''}{translations.meta.previousRate.toFixed(2)}%</span>
           </div>
         </div>
         <p class="lens-detail">
@@ -98,7 +98,7 @@
           {/if}
         </p>
         <div class="chart-header">
-          <span>Inflație anuală, ultimele 12 luni (%)</span>
+          <span>Inflație anuală, ultimele {data.history.length} luni (%)</span>
           <span class="tabular">{rangeText}</span>
         </div>
         <Sparkline history={chartHistory} redrawKey={data.current.yearMonth} format={(v) => `${v.toFixed(2)}%`} />
@@ -121,6 +121,7 @@
                 <input
                   type="number"
                   class="calc-input tabular"
+                  aria-label="{scen.title}: suma în lei"
                   style="width: 140px; font-size: 1rem;"
                   min="0"
                   max="1000000"

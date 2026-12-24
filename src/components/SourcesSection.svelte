@@ -45,8 +45,8 @@
     <span class="eyebrow">Surse • Metodologie</span>
     <h2 class="intro-title">De unde vin cifrele?</h2>
     <p class="intro-lead">
-      Toate cele cinci serii sunt publice, oficiale, și preluate live de fiecare dată când deschizi pagina — nu
-      sunt introduse manual. Când o sursă e temporar indisponibilă, aplicația trece automat pe cea mai recentă
+      Toate cele cinci serii sunt publice, oficiale, și preluate automat de la sursă (cu o copie păstrată între o
+      oră și șase ore) — nu sunt introduse manual. Când o sursă e temporar indisponibilă, aplicația trece automat pe cea mai recentă
       valoare oficială cunoscută și marchează explicit acest lucru ("date de rezervă / offline").
     </p>
   </div>

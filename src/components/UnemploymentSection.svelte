@@ -67,7 +67,7 @@
             <span class="rate-unit">rata șomajului (15-74 ani)</span>
           </div>
           <div class="rate-delta-badge {translations.meta.isUp ? 'up' : translations.meta.isDown ? 'down' : 'neutral'}">
-            <span>Rata {translations.meta.trendText} — luna trecută era {data.previous.value.toFixed(1)}%</span>
+            <span>Rata {translations.meta.trendText} — în {data.previous.monthLabel} era {data.previous.value.toFixed(1)}%</span>
           </div>
         </div>
         <p class="lens-detail">
@@ -80,7 +80,7 @@
           {/if}
         </p>
         <div class="chart-header">
-          <span>Rata șomajului, ultimele 13 luni (%)</span>
+          <span>Rata șomajului, ultimele {data.history.length} luni (%)</span>
           <span class="tabular">{rangeText}</span>
         </div>
         <Sparkline history={chartHistory} redrawKey={data.current.yearMonth} format={(v) => `${v.toFixed(1)}%`} />
