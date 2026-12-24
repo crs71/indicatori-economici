@@ -8,8 +8,12 @@
     const rates = history.map((p) => p.dpm);
     const min = Math.min(...rates), max = Math.max(...rates);
     const span = max - min || 0.01;
+    // Poziția pe orizontală urmează data deciziei, ca lungimea unei trepte să arate cât a stat rata pe loc.
+    const times = history.map((p) => new Date(p.date).getTime());
+    const start = times[0];
+    const duration = times[times.length - 1] - start || 1;
     return history.map((p, i) => ({
-      x: PAD + (i / (history.length - 1 || 1)) * (W - PAD * 2),
+      x: PAD + ((times[i] - start) / duration) * (W - PAD * 2),
       y: PAD + (1 - (p.dpm - min) / span) * (H - PAD * 2),
       point: p,
     }));

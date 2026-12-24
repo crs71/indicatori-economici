@@ -7,6 +7,7 @@
   import Sparkline from './Sparkline.svelte';
   import IndicatorSkeleton from './IndicatorSkeleton.svelte';
   import { scrollReveal } from '../scrollReveal.js';
+  import { motionMs } from '../motion.js';
 
   let data = $state(null);
   let loadError = $state(false);
@@ -25,7 +26,7 @@
     return `min ${Math.min(...rates).toFixed(1)}% • max ${Math.max(...rates).toFixed(1)}%`;
   });
 
-  const rateTween = tweened(0, { duration: 700, easing: cubicOut });
+  const rateTween = tweened(0, { duration: motionMs(700), easing: cubicOut });
   $effect(() => {
     if (data) rateTween.set(data.current.value);
   });
@@ -66,7 +67,7 @@
             <span class="rate-unit">rata șomajului (15-74 ani)</span>
           </div>
           <div class="rate-delta-badge {translations.meta.isUp ? 'up' : translations.meta.isDown ? 'down' : 'neutral'}">
-            <span>Rata {translations.meta.trendText} — luna trecută era {data.previous.value.toFixed(1)}%</span>
+            <span>Rata {translations.meta.trendText} — în {data.previous.monthLabel} era {data.previous.value.toFixed(1)}%</span>
           </div>
         </div>
         <p class="lens-detail">
@@ -79,10 +80,10 @@
           {/if}
         </p>
         <div class="chart-header">
-          <span>Rata șomajului, ultimele 13 luni (%)</span>
+          <span>Rata șomajului, ultimele {data.history.length} luni (%)</span>
           <span class="tabular">{rangeText}</span>
         </div>
-        <Sparkline history={chartHistory} redrawKey={data.current.yearMonth} />
+        <Sparkline history={chartHistory} redrawKey={data.current.yearMonth} format={(v) => `${v.toFixed(1)}%`} />
         <div class="chart-dates-footer">
           <span>{data.history[0]?.monthLabel}</span>
           <span>{data.current.monthLabel}</span>
@@ -100,7 +101,7 @@
           <div class="calc-results-grid" aria-live="polite" style="grid-template-columns: repeat(2, 1fr);">
             <div class="result-item">
               <span class="result-label">Rata generală (15-74 ani)</span>
-              <span class="result-val tabular">{data.current.value.toFixed(1)}%</span>
+              <span class="result-val tabular">{data.generalForYouth.value.toFixed(1)}%</span>
             </div>
             <div class="result-item">
               <span class="result-label">Rata tinerilor (15-24 ani)</span>

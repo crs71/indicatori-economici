@@ -1,5 +1,6 @@
 <script>
-  let { history, redrawKey } = $props();
+  // `format` spune cum se citește valoarea unui punct (lei la curs, procente la inflație și șomaj)
+  let { history, redrawKey, format = (v) => `${v.toFixed(4)} lei` } = $props();
 
   const W = 340, H = 90, PAD = 14;
 
@@ -44,7 +45,7 @@
           r="3"
           class="sparkline-point {i === coords.length - 1 ? 'is-highlighted' : ''}"
         >
-          <title>{c.point.labelRo || c.point.date}: {c.point.rate.toFixed(4)} lei</title>
+          <title>{c.point.labelRo || c.point.date}: {format(c.point.rate)}</title>
         </circle>
       {/each}
     </g>

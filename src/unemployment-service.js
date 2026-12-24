@@ -72,6 +72,8 @@ export async function getUnemploymentData() {
   const current = general[n - 1];
   const previous = n > 1 ? general[n - 2] : current;
   const currentYouth = youth[youth.length - 1];
+  // Seria tinerilor apare mai târziu: comparația se face pe aceeași lună, nu cu ultima lună generală.
+  const generalForYouth = general.find((h) => h.yearMonth === currentYouth.yearMonth) ?? current;
 
   return {
     isFallback,
@@ -79,8 +81,9 @@ export async function getUnemploymentData() {
     previous,
     currentYouth,
     delta: current.value - previous.value,
-    youthGapPoints: currentYouth.value - current.value,
-    youthMultiple: current.value > 0 ? currentYouth.value / current.value : null,
+    generalForYouth,
+    youthGapPoints: currentYouth.value - generalForYouth.value,
+    youthMultiple: generalForYouth.value > 0 ? currentYouth.value / generalForYouth.value : null,
     history: general,
   };
 }

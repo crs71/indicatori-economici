@@ -11,9 +11,17 @@
  *     server HTTP pe portul 8077, care nu răspunde mereu). Pagina arată atunci
  *     ultimele date cunoscute în loc de o eroare.
  *
+ * Două capcane acoperite aici:
+ *   - sursa acceptă conexiunea și nu mai răspunde: cererea e oprită după
+ *     TIMP_SURSA_MS, sub cele 10 secunde cât așteaptă pagina, ca vizitatorul să
+ *     apuce să primească rezerva;
+ *   - sursa răspunde „200" cu altceva decât date (o pagină de mentenanță):
+ *     `valid` respinge răspunsul, altfel ar înlocui rezerva bună.
+ *
  * Dacă Cache API nu e disponibil, totul merge ca înainte, direct la sursă.
  */
 const REZERVA_SECUNDE = 30 * 24 * 3600;
+const TIMP_SURSA_MS = 7000;
 
 function cheie(request, tip) {
   const url = new URL(request.url);
@@ -38,9 +46,10 @@ async function scrie(cache, key, body, headers, secunde) {
  * @param context   contextul Functions (are `request` și `waitUntil`)
  * @param ttl       câte secunde e considerat proaspăt răspunsul
  * @param contentType tipul răspunsului de succes
- * @param aduce     async () => Response — cererea spre sursă
+ * @param aduce     async (signal) => Response — cererea spre sursă
+ * @param valid     (text) => boolean — textul chiar conține datele așteptate?
  */
-export async function cuCache(context, ttl, contentType, aduce) {
+export async function cuCache(context, ttl, contentType, aduce, valid = () => true) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   const proaspat = cheie(context.request, 'proaspat');
   const rezerva = cheie(context.request, 'rezerva');
@@ -60,9 +69,9 @@ export async function cuCache(context, ttl, contentType, aduce) {
 
   let eroare;
   try {
-    const upstream = await aduce();
-    if (upstream.ok) {
-      const body = await upstream.text();
+    const upstream = await aduce(AbortSignal.timeout(TIMP_SURSA_MS));
+    const body = upstream.ok ? await upstream.text() : '';
+    if (upstream.ok && valid(body)) {
       const salvari = Promise.all([
         scrie(cache, proaspat, body, headers, ttl),
         scrie(cache, rezerva, body, headers, REZERVA_SECUNDE),
@@ -70,7 +79,7 @@ export async function cuCache(context, ttl, contentType, aduce) {
       if (context.waitUntil) context.waitUntil(salvari); else await salvari;
       return new Response(body, { status: 200, headers: { ...headers, 'X-Sursa': 'live' } });
     }
-    eroare = { error: 'Sursa a răspuns cu eroare', status: upstream.status };
+    eroare = { error: upstream.ok ? 'Sursa a răspuns fără datele așteptate' : 'Sursa a răspuns cu eroare', status: upstream.status };
   } catch (err) {
     eroare = { error: 'Sursa nu a putut fi contactată', message: String(err) };
   }

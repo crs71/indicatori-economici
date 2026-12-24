@@ -4,7 +4,7 @@
  * consum, evoluție lunară față de aceeași lună din anul precedent), publicată
  * de INS prin baza de date TEMPO Online (vezi ins-tempo-client.js).
  */
-import { fetchInsMonthlySeries } from './ins-tempo-client.js';
+import { fetchInsMonthlySeries, findYearAgo } from './ins-tempo-client.js';
 
 // Date oficiale de rezervă (preluate manual din TEMPO Online) pentru cazul în care
 // conexiunea e offline. Fiecare "value" e indicele INS (100 = fără variație anuală);
@@ -39,8 +39,7 @@ export async function getInflationData() {
   const n = history.length;
   const current = history[n - 1];
   const previous = n > 1 ? history[n - 2] : current;
-  const yearAgoIndex = n - 13; // 12 luni în urmă față de "current" (ultimul element)
-  const yearAgo = yearAgoIndex >= 0 ? history[yearAgoIndex] : null;
+  const yearAgo = findYearAgo(history, current.yearMonth);
 
   return {
     isFallback,

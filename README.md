@@ -4,12 +4,13 @@ Un instrument educațional de tip **scrollytelling** care preia date oficiale pu
 variațiile lor în consecințe concrete pentru viața de zi cu zi a unui student — nu doar un grafic, ci ce
 înseamnă cifra pentru bugetul tău.
 
-Patru indicatori, fiecare cu propriul panou vizual, grafic și traduceri editabile:
+Cinci indicatori, fiecare cu propriul panou vizual și grafic:
 1. **Cursul valutar** (EUR/USD/GBP, flux BNR pe 10 zile) — abonamente, cărți, chirie, calculator personalizat.
 2. **Rata dobânzii de politică monetară** (BNR) — zile de stabilitate de la ultima decizie CA, dobândă
    acumulată ilustrativă pe un depozit/credit editabil.
 3. **Inflația anuală** (IPC, INS) — cât costă azi, față de acum un an, un buget editabil.
 4. **Salariul mediu net** (INS) — cât efort (în ore de muncă) cere o cheltuială, azi față de acum un an.
+5. **Rata șomajului** (BIM, INS) — rata generală față de cea a tinerilor (15-24 ani), pe aceeași lună.
 
 Proiect dezvoltat ca parte din portofoliul personal (student anul 1 la ASE București, CSIE – Cibernetică Economică).
 
@@ -18,7 +19,7 @@ Proiect dezvoltat ca parte din portofoliul personal (student anul 1 la ASE Bucur
 ## Stack
 
 Svelte 5 (runes: `$state`/`$derived`/`$effect`) + Vite, fără SvelteKit — o singură pagină, nu are nevoie de
-routing sau SSR. Vezi `src/App.svelte` pentru orchestrare și `src/components/` pentru cele patru secțiuni.
+routing sau SSR. Vezi `src/App.svelte` pentru orchestrare și `src/components/` pentru cele cinci secțiuni.
 
 ## Cum rulezi proiectul local
 
@@ -47,7 +48,7 @@ routing sau SSR. Vezi `src/App.svelte` pentru orchestrare și `src/components/` 
 Proiectul e pregătit nativ pentru Cloudflare Pages:
 - `functions/api/curs.js`, `functions/api/dobanda.js` — proxy dedicat per sursă BNR.
 - `functions/api/ins-meta.js`, `functions/api/ins-pivot.js` — proxy generic pentru INS TEMPO Online, parametrizat
-  cu `matCode` (folosit atât de inflație, cât și de salariul mediu — vezi `src/ins-tempo-client.js`).
+  cu `matCode` (folosit atât de inflație și salariul mediu, cât și de șomaj — vezi `src/ins-tempo-client.js`).
 - Toate rulează ca **Cloudflare Pages Functions** (serverless la edge), oferă `Access-Control-Allow-Origin: *`
   și cache edge (1-6h, în funcție de cât de des se schimbă sursa).
 - Necesare fiindcă niciuna dintre sursele publice (BNR, INS) nu trimite CORS, iar INS (`statistici.insse.ro`)
@@ -61,7 +62,7 @@ La conectarea depozitului Git în Cloudflare Pages:
 
 ## Structura proiectului
 
-- `src/App.svelte` — orchestrare: header, intro, cele patru secțiuni, calculator, footer.
+- `src/App.svelte` — orchestrare: header, intro, cele cinci secțiuni, calculator, footer.
 - `src/components/StickyPanel.svelte`, `Sparkline.svelte`, `Calculator.svelte` — indicatorul de curs.
 - `src/components/InterestSection.svelte`, `InterestStaircase.svelte` — indicatorul de dobândă.
 - `src/components/InflationSection.svelte`, `src/components/SalarySection.svelte` — inflația și salariul mediu

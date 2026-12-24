@@ -4,22 +4,22 @@
   import { cubicOut } from 'svelte/easing';
   import { getInflationData } from '../inflation-service.js';
   import { getSalaryData } from '../salary-service.js';
+  import { calculateRealGrowth } from '../synthesis.js';
   import { scrollReveal } from '../scrollReveal.js';
+  import { motionMs } from '../motion.js';
 
   let inflation = $state(null);
   let salary = $state(null);
   let loadError = $state(false);
   let isRetrying = $state(false);
 
-  let realGrowth = $derived.by(() => {
-    if (!inflation || !salary?.growthPct) return null;
-    return salary.growthPct - inflation.currentRate;
-  });
+  let result = $derived(calculateRealGrowth(inflation, salary));
+  let realGrowth = $derived(result?.realGrowth ?? null);
 
   let isPositive = $derived(realGrowth != null && realGrowth > 0.05);
   let isNegative = $derived(realGrowth != null && realGrowth < -0.05);
 
-  const growthTween = tweened(0, { duration: 700, easing: cubicOut });
+  const growthTween = tweened(0, { duration: motionMs(700), easing: cubicOut });
   $effect(() => {
     if (realGrowth != null) growthTween.set(realGrowth);
   });
@@ -72,8 +72,8 @@
         </div>
         <p class="lens-detail">
           Salariul mediu net a crescut nominal cu <strong>{formatPct(salary.growthPct)}</strong> față de
-          {salary.yearAgo?.monthLabel ?? 'acum un an'}. În aceeași perioadă, prețurile (inflația) au crescut cu
-          <strong>{formatPct(inflation.currentRate)}</strong>. Diferența dintre cele două — <strong>{formatPct(realGrowth)}</strong> —
+          {salary.yearAgo?.monthLabel ?? 'acum un an'}. Inflația anuală din {result.inflationLabel} a fost de
+          <strong>{formatPct(result.inflationRate)}</strong>. Diferența dintre cele două — <strong>{formatPct(realGrowth)}</strong> —
           e creșterea reală a puterii tale de cumpărare, nu doar cifra mai mare de pe fluturașul de salariu.
         </p>
         <p class="calc-subtitle">
@@ -96,6 +96,10 @@
         {/if}
       </div>
     </div>
+  {:else if inflation && salary}
+    <p class="calc-subtitle" style="text-align:center;">
+      Lipsește salariul din aceeași lună a anului trecut, deci creșterea reală nu se poate calcula.
+    </p>
   {:else if loadError}
     <p class="calc-subtitle" style="text-align:center;">
       Eroare la calculul sintezei (necesită date de inflație și salariu).

@@ -39,6 +39,7 @@
           <input
             type="number"
             class="calc-input tabular"
+            aria-label="Suma în {cfg.nameRo}"
             min="1"
             max="5000"
             step="1"
@@ -56,6 +57,7 @@
       <input
         type="range"
         class="calc-slider"
+        aria-label="Suma în {cfg.nameRo}, cu glisorul"
         min="5"
         max="1000"
         step="5"

@@ -11,6 +11,7 @@
   import Sparkline from './Sparkline.svelte';
   import IndicatorSkeleton from './IndicatorSkeleton.svelte';
   import { scrollReveal } from '../scrollReveal.js';
+  import { motionMs } from '../motion.js';
 
   let data = $state(null);
   let loadError = $state(false);
@@ -43,7 +44,7 @@
     amounts = { ...amounts, [id]: Math.max(0, value) };
   }
 
-  const rateTween = tweened(0, { duration: 700, easing: cubicOut });
+  const rateTween = tweened(0, { duration: motionMs(700), easing: cubicOut });
   $effect(() => {
     if (data) rateTween.set(data.currentRate);
   });
@@ -84,7 +85,7 @@
             <span class="rate-unit">% față de acum un an</span>
           </div>
           <div class="rate-delta-badge {translations.meta.isAccelerating ? 'up' : translations.meta.isDecelerating ? 'down' : 'neutral'}">
-            <span>Inflația {translations.meta.trendText} — luna trecută era {translations.meta.previousRate > 0 ? '+' : ''}{translations.meta.previousRate.toFixed(2)}%</span>
+            <span>Inflația {translations.meta.trendText} — în {translations.meta.previousLabel} era {translations.meta.previousRate > 0 ? '+' : ''}{translations.meta.previousRate.toFixed(2)}%</span>
           </div>
         </div>
         <p class="lens-detail">
@@ -97,10 +98,10 @@
           {/if}
         </p>
         <div class="chart-header">
-          <span>Inflație anuală, ultimele 12 luni (%)</span>
+          <span>Inflație anuală, ultimele {data.history.length} luni (%)</span>
           <span class="tabular">{rangeText}</span>
         </div>
-        <Sparkline history={chartHistory} redrawKey={data.current.yearMonth} />
+        <Sparkline history={chartHistory} redrawKey={data.current.yearMonth} format={(v) => `${v.toFixed(2)}%`} />
         <div class="chart-dates-footer">
           <span>{data.history[0]?.monthLabel}</span>
           <span>{data.current.monthLabel}</span>
@@ -120,6 +121,7 @@
                 <input
                   type="number"
                   class="calc-input tabular"
+                  aria-label="{scen.title}: suma în lei"
                   style="width: 140px; font-size: 1rem;"
                   min="0"
                   max="1000000"
