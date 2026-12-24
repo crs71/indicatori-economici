@@ -12,6 +12,7 @@
   import InterestStaircase from './InterestStaircase.svelte';
   import IndicatorSkeleton from './IndicatorSkeleton.svelte';
   import { scrollReveal } from '../scrollReveal.js';
+  import { motionMs } from '../motion.js';
 
   let { eurHistory } = $props();
 
@@ -43,7 +44,7 @@
   });
   let firstDateFormatted = $derived.by(() => (data?.history?.length ? formatDateRo(data.history[0].date) : '—'));
 
-  const daysTween = tweened(0, { duration: 700, easing: cubicOut });
+  const daysTween = tweened(0, { duration: motionMs(700), easing: cubicOut });
   $effect(() => {
     if (translations) daysTween.set(translations.meta.daysSinceChange);
   });

@@ -59,7 +59,8 @@
       const hash = window.location.hash;
       let attempts = 0;
       const tryScroll = () => {
-        const target = document.querySelector(hash);
+        // getElementById, nu querySelector: o ancoră ca „#/x" nu e un selector valid și ar da eroare
+        const target = document.getElementById(hash.slice(1));
         if (!target) return;
         target.scrollIntoView();
         attempts += 1;

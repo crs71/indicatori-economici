@@ -3,6 +3,7 @@
   import { cubicOut } from 'svelte/easing';
   import Sparkline from './Sparkline.svelte';
   import { formatRon } from '../translations.js';
+  import { motionMs, prefersReducedMotion } from '../motion.js';
 
   let { exchangeData, activeCurrency, onCurrencyChange, currentStepId, translationsData, currData } = $props();
 
@@ -19,7 +20,7 @@
   const CURRENCIES = ['EUR', 'USD', 'GBP'];
 
   function goToStep(stepId) {
-    document.querySelector(`[data-step="${stepId}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.querySelector(`[data-step="${stepId}"]`)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
   }
 
   let rangeText = $derived.by(() => {
@@ -99,7 +100,7 @@
     }
   });
 
-  const lensTween = tweened(0, { duration: 450, easing: cubicOut });
+  const lensTween = tweened(0, { duration: motionMs(450), easing: cubicOut });
   $effect(() => {
     if (lensSpec.numeric !== null && lensSpec.numeric !== undefined) {
       lensTween.set(lensSpec.numeric);
@@ -113,7 +114,7 @@
   function usePulse(dep, ms) {
     let active = $state(false);
     $effect(() => {
-      dep;
+      dep(); // citit aici, ca efectul să se reia la fiecare schimbare
       active = true;
       const t = setTimeout(() => (active = false), ms);
       return () => clearTimeout(t);
@@ -129,7 +130,7 @@
   const ratePop = usePulse(() => activeCurrency, 450);
   const badgePop = usePulse(() => activeCurrency, 400);
 
-  const rateTween = tweened(0, { duration: 450, easing: cubicOut });
+  const rateTween = tweened(0, { duration: motionMs(450), easing: cubicOut });
   $effect(() => {
     if (currData) rateTween.set(currData.currentRate);
   });
@@ -170,11 +171,12 @@
     <div>
       <div class="header-top-row">
         <span class="currency-pair">1 {activeCurrency} / RON • BNR</span>
-        <div class="currency-switcher" role="tablist" aria-label="Alege valuta">
+        <div class="currency-switcher" role="group" aria-label="Alege valuta">
           {#each CURRENCIES as curr}
             <button
               type="button"
               class="curr-btn {curr === activeCurrency ? 'is-active' : ''}"
+              aria-pressed={curr === activeCurrency}
               onclick={() => onCurrencyChange(curr)}
             >{curr}</button>
           {/each}

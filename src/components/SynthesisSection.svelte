@@ -6,6 +6,7 @@
   import { getSalaryData } from '../salary-service.js';
   import { calculateRealGrowth } from '../synthesis.js';
   import { scrollReveal } from '../scrollReveal.js';
+  import { motionMs } from '../motion.js';
 
   let inflation = $state(null);
   let salary = $state(null);
@@ -18,7 +19,7 @@
   let isPositive = $derived(realGrowth != null && realGrowth > 0.05);
   let isNegative = $derived(realGrowth != null && realGrowth < -0.05);
 
-  const growthTween = tweened(0, { duration: 700, easing: cubicOut });
+  const growthTween = tweened(0, { duration: motionMs(700), easing: cubicOut });
   $effect(() => {
     if (realGrowth != null) growthTween.set(realGrowth);
   });

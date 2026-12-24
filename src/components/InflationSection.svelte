@@ -11,6 +11,7 @@
   import Sparkline from './Sparkline.svelte';
   import IndicatorSkeleton from './IndicatorSkeleton.svelte';
   import { scrollReveal } from '../scrollReveal.js';
+  import { motionMs } from '../motion.js';
 
   let data = $state(null);
   let loadError = $state(false);
@@ -43,7 +44,7 @@
     amounts = { ...amounts, [id]: Math.max(0, value) };
   }
 
-  const rateTween = tweened(0, { duration: 700, easing: cubicOut });
+  const rateTween = tweened(0, { duration: motionMs(700), easing: cubicOut });
   $effect(() => {
     if (data) rateTween.set(data.currentRate);
   });
