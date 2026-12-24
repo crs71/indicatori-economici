@@ -4,18 +4,19 @@
  * pe 10 zile bancare oficiale de la BNR.
  */
 
-// Date oficiale de rezervă (cotate real de BNR) în cazul în care conexiunea este offline
+// Rezerva pentru când nici BNR, nici proxy-ul nu răspund: 10 zile bancare, copiate din
+// https://curs.bnr.ro/nbrfxrates10days.xml pe 24 decembrie 2026.
 const FALLBACK_CUBES = [
-  { date: '2026-09-07', EUR: 5.2508, USD: 4.5182, GBP: 6.1159 },
-  { date: '2026-09-08', EUR: 5.2523, USD: 4.5224, GBP: 6.1184 },
-  { date: '2026-09-09', EUR: 5.2542, USD: 4.5194, GBP: 6.1184 },
-  { date: '2026-09-10', EUR: 5.2537, USD: 4.5164, GBP: 6.1178 },
-  { date: '2026-09-11', EUR: 5.2557, USD: 4.5316, GBP: 6.1216 },
-  { date: '2026-09-12', EUR: 5.2567, USD: 4.5542, GBP: 6.1421 },
-  { date: '2026-09-15', EUR: 5.2601, USD: 4.5610, GBP: 6.1310 },
-  { date: '2026-09-16', EUR: 5.2619, USD: 4.5720, GBP: 6.1280 },
-  { date: '2026-09-17', EUR: 5.2635, USD: 4.5801, GBP: 6.1305 },
-  { date: '2026-09-18', EUR: 5.2644, USD: 4.5839, GBP: 6.1267 },
+  { date: '2026-12-11', EUR: 5.3496, USD: 4.9396, GBP: 6.3998 },
+  { date: '2026-12-14', EUR: 5.3487, USD: 4.9698, GBP: 6.4075 },
+  { date: '2026-12-15', EUR: 5.3452, USD: 4.9751, GBP: 6.3880 },
+  { date: '2026-12-16', EUR: 5.3459, USD: 4.9913, GBP: 6.3699 },
+  { date: '2026-12-17', EUR: 5.3496, USD: 4.9971, GBP: 6.3895 },
+  { date: '2026-12-18', EUR: 5.3491, USD: 4.9910, GBP: 6.3866 },
+  { date: '2026-12-21', EUR: 5.3493, USD: 4.9975, GBP: 6.3907 },
+  { date: '2026-12-22', EUR: 5.3492, USD: 4.9988, GBP: 6.3867 },
+  { date: '2026-12-23', EUR: 5.3493, USD: 5.0073, GBP: 6.3903 },
+  { date: '2026-12-24', EUR: 5.3490, USD: 5.0061, GBP: 6.3934 },
 ];
 
 export const SUPPORTED_CURRENCIES = ['EUR', 'USD', 'GBP'];
